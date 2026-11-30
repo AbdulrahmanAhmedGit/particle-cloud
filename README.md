@@ -71,3 +71,16 @@ python3 paper/research/packet_loss.py
 ```
 
 The GIF check reads decoded pixels with the optional text comment disabled. The simulator prints the same columns as the [archived CSV](paper/research/packet_loss.csv). The [LaTeX build guide](paper/README.md) explains how to rebuild the paper and play its embedded animation.
+
+## Licensing
+
+The proposed Particle Cloud licensing model is source-available. The
+[version 1.0 license](LICENSE) is a draft for legal review and formal adoption.
+
+The draft permits free personal, non-commercial use and private modifications.
+Educational, non-profit, and AI use require prior written permission.
+Commercial use and SaaS require prior written authorization under a separate
+paid license. Commercial AI use also requires explicit AI authorization.
+Third-party components retain their own terms.
+
+[Licensing permissions](LICENSING.md) · [Apply for commercial licensing](COMMERCIAL.md) · [Copyright and third-party notices](NOTICE)

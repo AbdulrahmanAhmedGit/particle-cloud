@@ -46,3 +46,11 @@ Numeric strings use the selected base. Integer inputs already represent a value.
 | embed_text | True | Include the app's UTF-8 GIF comment for immediate file upload. Camera decoding always reads pixels. |
 
 The scanner expects the reference pilot layout, BCH polynomial, framing and checksum. Artistic settings can reduce optical contrast or clip pilots. Validate customized output at the intended display size. Large canvases and long sequences increase memory and render time.
+
+## Licensing
+
+The [Particle Cloud Software License](LICENSE) is a draft for legal review.
+The wheel and source distribution also carry the
+[gifenc MIT notice](particle_cloud/assets/gifenc.LICENSE.txt). The package
+metadata lists both licenses because the archive contains separately licensed
+components. This does not offer Particle Cloud's original code under MIT.
