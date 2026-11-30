@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,animate,hyperref}
+\definecolor{blueink}{RGB}{32,83,118}
+\hypersetup{colorlinks=true,urlcolor=blueink,pdftitle={Encoding short messages in animated particle clouds}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\begin{document}
+\noindent{\small\sffamily\color{blueink}Project Alpha · Particle Cloud · Technical research report · 0.3}\par\smallskip\hrule\medskip
+
+\section*{Encoding short messages in animated particle clouds}
+
+\textit{A markerless screen-to-camera codec and its Python GIF implementation}\par
+
+\subsection*{Abstract}
+Can a continuously moving cloud of colored grains carry a verified message without a visible registration ring? We describe a browser implementation that embeds a 16-bit word in local brightness differences beneath decorative particles. A classic renderer repeats one word. A second renderer transmits up to 32 UTF-8 bytes as indexed words while a deforming shell supplies visible motion. Fixed grain locations and brief changes in pigment strength reduce the appearance of dots switching on and off. We specify the spatial code, temporal framing and receiver, and evaluate GIFs produced by an installable Python interface to the reference renderer. The experiments address file interoperability and simulated screen capture. Reliability under handheld physical capture remains an open measurement.\par
+
+\begin{center}
+\animategraphics[autoplay,controls,loop,poster=first,width=.41\linewidth]{12.5}{frames/b230-}{00}{35}\par
+\end{center}
+{\small\textbf{Figure 1.} The cloud plays automatically when the page opens and carries \texttt{0xB230}. The 36 frames retain the original GIF timing of 80 ms per frame (2.88 s per loop). All 36 source frames decoded as 0xB230 in the browser decoder. Scan the moving figure or open the accompanying \texttt{particle-cloud-0xB230.gif}. A compatible PDF viewer with JavaScript enabled is required for inline playback.}\par
+
+\subsection*{System boundary}
+The deployed service serves static assets. The generator constructs frames on the sending device and the scanner processes images on the receiving device. A camera can therefore recover the text without a server-side mapping from identifiers to messages. A separate QR path can carry longer text. This report addresses the custom optical path and its GIF representation.\par
+\par
+
+\clearpage
+\noindent{\small\sffamily\color{blueink}Methods · Spatial encoding and registration}\par\smallskip\hrule\medskip
+\section*{1. A word in a field of grains}
+
+A seeded xorshift generator jitters points on a 29-unit square grid within a radius of 135, assigns a direction to each point and shuffles their order. The first 24 points are pilots with known signs. The next 42 encode bits. Each point has two candidate pigment locations at opposite offsets of 8.4 units. A one darkens the positive location. A zero darkens the negative one. Local subtraction suppresses common brightness offsets. A radially tapered background and elliptical ink stamps let the carrier resemble surrounding dust.\par
+
+For unsigned word \textit{u}, append an eight-bit CRC, initialized to 0x9B with feedback mask 0x07 and most significant bit first. Interpret the result \textit{m} as a binary polynomial. Append 18 parity bits by division over GF(2) with generator 0x782CF.\par
+
+\[c(x)=x^{18}m(x)+\big(x^{18}m(x)\bmod g(x)\big).\]
+
+This is the implementation's shortening of a binary BCH(63,45,7) code to 42 transmitted bits. Under correct alignment, the syndrome identifies up to three flipped bits. The decoder also checks the CRC, limits the cost of sign changes and may try flips among eight low-confidence samples. These extra decisions are heuristic. The CRC and the later message hash provide error detection only. The algebraic basis for syndrome correction is described in [1].\par
+
+\subsection*{Recovering the coordinate system}
+For each channel it searches, the receiver constructs a summed-area table [5] for constant-time rectangular averages. It estimates the background level from the brightest 2\% and groups adjacent grid cells with cloud-like contrast. It approximates each candidate by its centroid and covariance ellipse. Among at most four candidates, it searches nine scales and 64 rotations. It refines position, scale, rotation, aspect and two projective terms using the pilot measurements. A previously tracked pose can bypass the broad search.\par
+
+\[D_i=\bar I_{i,-}-\bar I_{i,+},\qquad S=\frac{\sum_{i=1}^{24}s_i D_i}{\sqrt{24(\sum_i D_i^2+216)}}.\]
+
+Here \textit{$s_i$} is a known pilot sign. The regularizer limits confidence in nearly uniform patches. The implementation starts reading bits at S $\geq$ 0.67 and enables soft correction at S > 0.8. A failed luma read can trigger chromatic searches described in Section 4. For uncertain video frames, the scanner can retry from the camera source crop and combine recent signed measurements under the agreement rule in Section 4.\par
+\par
+
+\clearpage
+\noindent{\small\sffamily\color{blueink}Methods · Time, motion and research provenance}\par\smallskip\hrule\medskip
+\section*{2. Sending text without moving the carrier}
+
+Let \textit{n} be the number of UTF-8 bytes (1--32). The encoder constructs a byte list containing the length, the text and two check bytes. The check is the XOR-folded 16-bit value of a 32-bit FNV-1a hash. Byte \textit{b} at index \textit{j} becomes the word 0x4000 + 256\textit{j} + \textit{b}. A synchronization word (0xFFF1) precedes each group of at most five words. The receiver caches bytes by index, can retain data seen before a marker, rejects conflicting partial assemblies and verifies the recovered string. Missing positions can be filled on the next loop.\par
+
+\[T(n)=0.240\big(n+3+\lceil(n+3)/5\rceil\big)\ \mathrm{s}.\]
+
+For ``test'', seven data words and two markers require 2.16 s. The 32-byte maximum yields 42 words and 10.08 s. A full loop duration is a transmission parameter. Camera startup, exposure, missed words and the starting phase affect observed latency.\par
+
+\subsection*{Separating visible motion from signal motion}
+The classic cloud contains scattered sprites, mist and curved filaments. The shell renderer projects 24,000 seeded grains, with 68\% initially near a spherical surface. Two spatial waves deform the shell. Bilinear deposition accumulates pigment where grains overlap in projection. For text, the union of the two possible footprints at each symbol is fixed across words. A pixel's data-layer alpha is proportional to 0.46 times this fixed footprint plus 0.55 times its selected stamp, modulated by seeded grain noise. A 72 ms smoothstep crossfade leads into the stable part of a 240 ms packet.\par
+
+
+{\small\begin{tabular}{@{}p{.30\linewidth}p{.62\linewidth}@{}}\toprule
+\textbf{Published idea} & \textbf{Implementation decision} \\\midrule
+BCH syndromes [1] & A lookup table maps one-, two- and three-bit errors to corrections. The CRC filters candidate words. \\
+Surface-based smoke [2] & A warped shell makes folds visible through projection. The prototype uses analytic waves rather than the paper's mesh advection. \\
+Screen-camera synchronization [3] & Registration precedes extraction. The prototype supplies known pilot pairs and searches their pose. \\
+Rolling shutter and mixed frames [4] & Packets dwell across camera exposures and repeat. This design uses indexed collection and integrity checks. FareQR uses QR borders and mixed-frame reconstruction. \\\bottomrule\end{tabular}}\par
+
+The numerical thresholds, particle distributions, timing and byte layout above are project choices. The cited work motivates individual decisions and supplies no accuracy estimate for this system.\par
+\par
+
+\clearpage
+\noindent{\small\sffamily\color{blueink}Evaluation · Python-to-browser interoperability}\par\smallskip\hrule\medskip
+\section*{3. Testing the emitted pixels}
+
+\textbf{Question.} Does an installed Python wheel produce frames that the project's browser decoder can read after palette quantization? We built the wheel through a source distribution, installed it in an isolated Python 3.13 environment, and used headless Chromium with the Canvas renderers. The Python API controls inputs, timing, palette, geometry, motion and output. It ships the reference JavaScript codec to keep pilot generation and polynomial arithmetic synchronized.\par
+
+\textbf{Procedure.} Ten baseline GIFs were generated at 450 $\times$ 450 pixels with an 80 ms frame delay, a shared palette of up to 256 colors and seed 0xF501D. We disabled the optional text comment and checked its absence with Pillow. We extracted three phases of each numeric GIF and all frames of each text sequence. The browser decoder received only decoded image pixels. For text, the receiver assembled the decoded words and checked the exact string. The test uses the same codec family at both ends, so it measures software interoperability.\par
+
+
+{\small\begin{tabular}{@{}p{.40\linewidth}p{.23\linewidth}p{.25\linewidth}@{}}\toprule
+\textbf{Input set} & \textbf{Observations} & \textbf{Recovered result} \\\midrule
+Hex, binary, decimal, octal and two bytes representing 45319 & 5 GIFs $\times$ 3 phases & 0xB107 in each phase \\
+Boundary values 0 and 65535 & 2 GIFs $\times$ 3 phases & 0x0000 and 0xFFFF \\
+``test'', an Arabic greeting plus a wave emoji, and 32 lowercase x characters & 3 complete packet sequences & Exact UTF-8 text \\\bottomrule\end{tabular}}\par
+
+\textbf{Prior prototype observations.} In earlier development tests, the same 27-byte message took 22.3 s with 560 ms packets and 9.1 s after reducing dwell to 240 ms and buffering pre-marker bytes. A subsequent stable-grain variant took 8.8 s. These were individual simulated-camera runs, with grayscale conversion, blur and downscaling. They characterize those recordings. The difference between 9.1 and 8.8 s is too small to support a claim of further speedup without repeated measurements.\par
+
+\textbf{Interpretation.} A direct GIF upload can recover an optional UTF-8 trailer comment. That convenient file path would yield a misleading optical result if counted as a camera trial. The experiment above explicitly removes it. An initial test sampling only the middle frame of each word recovered two of three text messages and missed the 32-byte sequence. The full-frame test allows other exposures to supply missing words. Both protocols use centered images, which favors decoding. A live scan may start during a fade or lose the cloud altogether.\par
+\par
+
+\clearpage
+\noindent{\small\sffamily\color{blueink}Methods and evaluation · Receiver and carrier update}\par\smallskip\hrule\medskip
+\section*{4. Scanning small clouds and handling transitions}
+
+\begin{center}
+\small\sffamily
+\fbox{Camera frame} $\longrightarrow$
+\fbox{Luma or color contrast} $\longrightarrow$
+\fbox{Pilot alignment} $\longrightarrow$
+\fbox{BCH and CRC}\\[3pt]
+\textit{Figure 2.} A verified optical word feeds the indexed packet assembler.
+\end{center}
+
+
+\textbf{Camera resolution.} The scanner first searches a preview bounded to 880 pixels per side. On a failed word read with adequate pilot alignment, it maps the pose back to source coordinates and samples a padded crop. It keeps source resolution when practical, may interpolate a small crop by up to $2\times$, and caps the longest crop side at 540 pixels. It refines the mapped pose before falling back to a search within the crop. When the estimated cloud diameter in the preview is below 100 pixels, the scanner can prompt the operator to move closer.
+
+\textbf{Evidence across exposures.} To combine frames, the scanner keeps at most six observations and requires three observations within 180 ms of the latest one. Each contributing frame must satisfy a minimum signal level and a cosine similarity of at least 0.72 with the newest frame's signed symbol samples. The checksum still guards the combined decode. This gate is a heuristic for rejecting different words and can also reject blurry exposures of the same word. A mixed frame can still pass the gate.
+
+\textbf{Particle motion.} Text words retain a common set of grain positions. During the fade, the renderer mixes premultiplied carrier colors using complementary weights $1-w$ and $w$, with $w=3t^2-2t^3$ for normalized time $t$. This keeps identical pilot contributions constant in the blend and removes the intermediate darkening caused by stacking translucent textures. The moving shell is composited once. The live sender and both GIF generators share the same blend curve.
+
+ \textbf{Color contrast.} For 8-bit camera channels $R,G,B$, the scanner tries these scalar images in order.
+\[
+\begin{array}{rl}
+ I_Y &= \left\lfloor (54R+183G+19B)/256 \right\rfloor \\
+ I_C &= 255 - \big(\max(R,G,B)-\min(R,G,B)\big) \\
+ I_B &= 255 - \mathrm{round}\big(\max(0,B-R)/2\big).
+\end{array}
+\]
+The luma weights approximate BT.709 [6] on the received RGB values. In an ideal neutral-background model, $v=(1-\alpha)w\mathbf{1}+\alpha c$, where $w$ is the background level, $c$ is the ink RGB vector and $\alpha$ is ink coverage. Then $\max(v)-\min(v)=\alpha(\max(c)-\min(c))$. Increasing coverage darkens $I_C$ for any chromatic ink in this model, giving the pilot and data pairs the same sign convention in both channels. The RGB range is a simple chroma measure. Camera color processing and colored backgrounds can change its response. Neutral ink relies on luma.
+
+A chromatic search starts only when at least 12 sampled pixels exceed its color threshold. Each channel uses the same pilot, BCH and CRC tests. Crop refinement starts with the channel that produced the mapped pose.
+
+\textbf{Crop fixture.} In an earlier tilted and blurred fixture, full-frame $2\times$ resampling raised correct reads from 24 to 32 of 36 words at 140-pixel canvas width. That experiment motivated the crop and used a different retry path.
+
+\textbf{Color verification.} In a synthetic low-luma-contrast fixture with three words per hue, the earlier scanner decoded 3 of 18 words, all blue. The current scanner decoded 18 of 18 across blue, red, green, yellow, orange and purple. It also decoded three grayscale controls and returned no code for either a blank or a colorful distractor scene. A tilted, off-center synthetic camera feed yielded red hex and orange text. These are controlled decoder checks. A separate user report confirmed the fix worked on their phone.
+
+\clearpage
+\noindent{\small\sffamily\color{blueink}Methods and evaluation · Packet erasures}\par\smallskip\hrule\medskip
+\section*{5. Recovering missing packets}
+
+A video frame is one exposure. A packet occupies a 240 ms interval and may be visible in several frames. Blur, glare, loss of alignment or a partial exposure of two consecutive words can prevent every frame in that interval from yielding a verified word. This produces an erasure at an indexed byte position. BCH corrects bit errors within a received word. Repetition and optional parity supply data for absent words.
+
+\textbf{Repetition and receiver state.} The scanner retains verified bytes by index, including data received before synchronization. It can fill gaps on later loops. Message publication requires a recent marker, all indexed bytes, valid UTF-8 and a matching 16-bit message check. The marker freshness window is 3.9 s. A gap greater than 3.9 s since the last accepted data or parity word clears the cache when another packet arrives. Conflicting values for the same slot also clear the partial assembly.
+
+\textbf{Optional XOR repair.} Marker \texttt{0xFFF2} enables repair. The sender appends one parity word to every group of up to five indexed bytes. For group $b$ with indices $G_b$, its value is $\mathtt{0x6300}+256b+P_b$. Given that parity and exactly one absent index $k$ in the group, the receiver computes
+\[
+ P_b=\bigoplus_{i\in G_b}d_i,\qquad
+ \widehat d_k=P_b\oplus\bigoplus_{i\in G_b,\ i\ne k}d_i .
+\]
+Each known byte cancels because $d_i\oplus d_i=0$. Two missing bytes require additional information from another loop. A lost parity word also prevents local recovery when a data byte is absent. If index zero is missing, the receiver tries possible lengths from 1 to 32 and checks that the reconstructed length matches the candidate. Recovered bytes remain provisional until the full message check passes. This is the single-parity erasure principle used in other transport systems [7]. The web generator exposes repair as an optional setting. Python uses \texttt{Options(repair=True)}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+Received & \fbox{\texttt{12}} & $\oplus$ \fbox{\texttt{??}} & $\oplus$ \fbox{\texttt{33}} & $=$ & \fbox{\texttt{01}} \\
+Recovered & \multicolumn{5}{l}{\texttt{01} $\oplus$ \texttt{12} $\oplus$ \texttt{33} $=$ \fbox{\texttt{20}}}
+\end{tabular}\\[3pt]
+\textit{Figure 3.} Recovery of a missing byte in a three-byte group. Values are hexadecimal.
+\end{center}
+
+\textbf{Cost and measured behavior.} Repair adds $\lceil(n+3)/5\rceil$ words. A 27-byte loop grows from 8.64 to 10.08 s. The simulation models indexed erasures and assumes one synchronization marker suffices. It omits optical decoding, cache expiry and corrupt values. Each condition uses 4,000 randomized starts.
+
+{\small
+\begin{tabular}{@{}lrr@{}}\toprule
+\textbf{27-byte message and loss condition} & \textbf{Repeat} & \textbf{Repeat + XOR} \\\midrule
+No loss, median completion & 8.50 s & 9.67 s \\
+5\% independent, completion within 10 s & 27.1\% & 76.3\% \\
+15\% independent, 95th percentile & 30.35 s & 20.07 s \\
+15\% bursts, 95th percentile & 28.31 s & 28.37 s \\\bottomrule
+\end{tabular}}\par
+
+\textbf{Pixel-level erasure test.} The browser recovered the exact text from a Python-generated 39-frame GIF after all frames of one word per group were removed, including the length word. Text metadata was disabled. The simulated burst result shows why parity stays opt-in.
+
+\clearpage
+\noindent{\small\sffamily\color{blueink}Discussion · Reproducibility and references}\par\smallskip\hrule\medskip
+\section*{6. Scope and next measurements}
+
+The optical format trades capacity for a persistent visual shape and local error correction. A single frame carries a 16-bit numeric word. Text consumes an entire sequence, including index and integrity overhead. Reducing dwell shortens a loop but leaves fewer clean exposures per word. Lower pigment contrast makes packet changes less visible while reducing the signal margin after blur. Neither device-wide reliability nor human preference follows from the ideal-frame experiment.\par
+
+A physical evaluation should cross phone camera and display models with distance, ambient light and viewing angle. Randomize starting phase, fix the timeout before testing, and retain failures in the denominator. Report completion rate, wrong-message rate and latency quantiles for successful trials alongside timeouts. Use unrelated colored objects as negative cases. A blinded visual comparison of the two carriers would separately test whether viewers notice less flicker.\par
+
+\subsection*{Reproduction}
+
+From the repository root, run:
+\begin{verbatim}
+python -m pip install ./python Pillow
+python -m playwright install chromium
+python -I python/verify.py
+\end{verbatim}
+Run the packet-erasure simulation from the repository root.
+\begin{verbatim}
+python3 paper/research/packet_loss.py
+\end{verbatim}
+The GIF verification script uses the decoder bundled in the wheel. Archived color and resampling measurements are included as CSV files. The wheel can generate GIFs independently. The library guide lists all controls, their units and defaults. Changing visual parameters or trying a different camera introduces a new experimental condition.\par
+
+\subsection*{References}
+\begin{enumerate}
+
+\item Shan-Yuan Ho. \textit{BCH Codes}. MIT 18.310 lecture notes, 2010. \href{https://math.mit.edu/~shor/18.310/BCH.pdf}{Lecture notes}.
+
+\item Tyson Brochu and Robert Bridson. \textit{Animating Smoke as a Surface}. Eurographics/ACM SIGGRAPH Symposium on Computer Animation, Posters and Demos, 2009. \href{https://www.cs.ubc.ca/~rbridson/docs/brochu-sca09-smoke.pdf}{Authors' paper}.
+
+\item Weitong Chen et al. \textit{Screen-Cam Robust Image Watermarking with Feature-Based Synchronization}. Applied Sciences 10(21), 7494, 2020. \href{https://doi.org/10.3390/app10217494}{DOI 10.3390/app10217494}.
+
+\item Tongyu Wang, Hao Han and Zijie Wang. \textit{FareQR: Fast and Reliable Screen-Camera Transfer System for Mobile Devices using QR Code}, 2020. \href{https://hhannuaa.github.io/papers/sec_fareqr_2020.pdf}{Authors' paper}.
+
+
+\item Franklin C. Crow. \textit{Summed-Area Tables for Texture Mapping}. SIGGRAPH, 1984. \href{https://doi.org/10.1145/800031.808600}{ACM}.
+
+\item ITU-T. \textit{Coding-independent code points for video signal type identification}. H.273, Table 4, matrix coefficient 1. \href{https://www.itu.int/rec/T-REC-H.273}{ITU}.
+
+\item A. Li. \textit{RTP Payload Format for Generic Forward Error Correction}. RFC 5109, 2007. \href{https://www.rfc-editor.org/rfc/rfc5109.html}{RFC Editor}.
+
+\end{enumerate}
+\par
+
+\end{document}
