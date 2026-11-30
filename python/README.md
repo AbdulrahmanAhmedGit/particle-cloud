@@ -49,7 +49,8 @@ The scanner expects the reference pilot layout, BCH polynomial, framing and chec
 
 ## Licensing
 
-The [Particle Cloud Software License](LICENSE) is a draft for legal review.
+The original software is licensed under the
+[Particle Cloud Source-Available Software License v1.0](LICENSE).
 The wheel and source distribution also carry the
 [gifenc MIT notice](particle_cloud/assets/gifenc.LICENSE.txt). The package
 metadata lists both licenses because the archive contains separately licensed

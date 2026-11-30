@@ -74,13 +74,18 @@ The GIF check reads decoded pixels with the optional text comment disabled. The 
 
 ## Licensing
 
-The proposed Particle Cloud licensing model is source-available. The
-[version 1.0 license](LICENSE) is a draft for legal review and formal adoption.
+Particle Cloud's original software is licensed under the
+[Particle Cloud Source-Available Software License v1.0](LICENSE).
 
-The draft permits free personal, non-commercial use and private modifications.
+The license permits free personal, non-commercial use and private modifications.
 Educational, non-profit, and AI use require prior written permission.
 Commercial use and SaaS require prior written authorization under a separate
 paid license. Commercial AI use also requires explicit AI authorization.
 Third-party components retain their own terms.
 
 [Licensing permissions](LICENSING.md) · [Apply for commercial licensing](COMMERCIAL.md) · [Copyright and third-party notices](NOTICE)
+
+## Contact
+
+- General inquiries · [contact@abdulrahman-aladgham.dev](mailto:contact@abdulrahman-aladgham.dev)
+- Licensing and permissions · [licensing@abdulrahman-aladgham.dev](mailto:licensing@abdulrahman-aladgham.dev)

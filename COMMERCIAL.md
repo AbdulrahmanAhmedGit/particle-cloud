@@ -1,6 +1,6 @@
 # Commercial licensing for Particle Cloud
 
-The draft [Source-Available Software License](LICENSE) calls for a separate
+The [Particle Cloud Source-Available Software License v1.0](LICENSE) requires a separate
 paid commercial license and prior written authorization for internal
 business use, commercial integrations, paid services, monetized
 applications, SaaS, and other direct or indirect commercial exploitation.
@@ -9,7 +9,7 @@ requires the paid SaaS category, including a free tier.
 
 ## Request authorization
 
-1. Contact **[LICENSING CONTACT OR APPLICATION URL TO BE PROVIDED]**.
+1. Contact [licensing@abdulrahman-aladgham.dev](mailto:licensing@abdulrahman-aladgham.dev).
 2. Describe who will use the software, the version or components involved,
    the intended use, and how it will be deployed. Identify internal
    business use, customer-facing or hosted access, distribution, and

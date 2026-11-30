@@ -1,14 +1,13 @@
 # Licensing Particle Cloud
 
-The [Source-Available Software License, version 1.0](LICENSE) is a draft
-for legal review and formal adoption by the copyright holder. This page
-summarizes the intended policy. The license text governs any grant once
-adopted. Public source access is subject to the applicable license,
-platform terms, and law.
+The [Particle Cloud Source-Available Software License, version 1.0](LICENSE)
+is the project's official software license. This page summarizes the policy.
+The license text governs the rights it grants. Public source access is subject
+to the applicable license, platform terms, and law.
 
 | Category | Permission or license required |
 | --- | --- |
-| Personal License — Free | No prior permission once adopted. Individuals may download, install, run, and privately modify the software for personal, non-commercial use. |
+| Personal License — Free | No prior permission. Individuals may download, install, run, and privately modify the software for personal, non-commercial use. |
 | Educational License | Explicit prior written permission for formal teaching, coursework, programs, or institutional research. Permission may be free or separately negotiated. |
 | Non-Profit License | Explicit prior written permission for use by or on behalf of a non-profit. |
 | Commercial License — Paid | A separate paid license and prior written authorization for internal business use, commercial integrations, monetization, paid services, or other direct or indirect commercial exploitation. |
@@ -36,11 +35,3 @@ applicable GitHub permissions continue to apply. GitHub's terms cover public
 viewing and forking through the service and include platform grants for
 certain AI activities. Read the platform terms alongside the project policy.
 [GitHub Terms of Service, section D](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content)
-
-## Before adoption
-
-Confirm the licensor's legal name, authority over all covered contributions,
-and licensing contact. Review any terms already granted outside this checkout.
-Have counsel review how the intended terms will be presented to users, how
-AI restrictions interact with platform terms and local law, and how the warranty
-and liability provisions apply in the relevant jurisdictions.
