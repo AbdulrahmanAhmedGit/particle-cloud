@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "particle-cloud-exhibition",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "lab.abdulrahman-aladgham.dev/particle-cloud", "zone_name": "abdulrahman-aladgham.dev" },
+    { "pattern": "lab.abdulrahman-aladgham.dev/particle-cloud/*", "zone_name": "abdulrahman-aladgham.dev" }
+  ],
+  "assets": {
+    "directory": "./build/cloudflare",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

@@ -1,0 +1,86 @@
+:root {
+  --theme-ink: #171717;
+  --theme-body: #3d3d39;
+  --theme-muted: #5b5b56;
+  --theme-surface: #fff;
+  --theme-inset: #f8f8f4;
+  --theme-highlight: #ebf4fc;
+  --theme-primary: #171717;
+  --theme-action: #1362a8;
+  --theme-accent: #1362a8;
+  --theme-danger: #b91c1c;
+  --theme-warning: #915209;
+  --theme-success: #087a51;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101b23;
+  --ink: #e5eef2;
+  --pigment: #8ed0ff;
+  --graphite: #b6c7d1;
+  --hairline: #344753;
+  --hairline-strong: #506775;
+  --surface-shadow: 0 14px 30px -18px #0009;
+  --theme-ink: #edf4f7;
+  --theme-body: #c6d5dd;
+  --theme-muted: #acbeca;
+  --theme-surface: #1a2a35;
+  --theme-inset: #13222c;
+  --theme-highlight: #203a4e;
+  --theme-primary: #2d5268;
+  --theme-action: #145e93;
+  --theme-accent: #92ceff;
+  --theme-danger: #ffabab;
+  --theme-warning: #ffd292;
+  --theme-success: #8de0b9;
+}
+
+[data-theme="dark"] .optical-exhibition {
+  --exhibit-ink: var(--theme-ink);
+  --exhibit-rule: #354c5a;
+  background: var(--paper);
+}
+
+[data-theme="dark"] :is(.arrival-scene, .optical-lab, .closing-field) { background-color: #142530; }
+[data-theme="dark"] :is(.project-overview, .lens-scene) { background-color: var(--paper); }
+[data-theme="dark"] .lens-scene { border-color: var(--exhibit-rule); }
+[data-theme="dark"] .exhibit-chapter { --chapter-paper: #101b23; }
+[data-theme="dark"] .exhibit-chapter--recovery { --chapter-paper: #12262b; }
+[data-theme="dark"] .exhibit-chapter--records { --chapter-paper: #17232d; }
+[data-theme="dark"] :is(.closing-content > div, .overview-steps, .menu-sheet nav) { background: var(--theme-surface); }
+[data-theme="dark"] .overview-stage-icon { background: #274354; }
+[data-theme="dark"] .overview-link { background: #27536d; }
+[data-theme="dark"] .overview-link:hover { background: #33627e; }
+
+[data-theme="dark"] :is(
+  .arrival-copy h1 > span + span, .chapter-heading h2, .exhibition-index > h2,
+  .overview-stage-icon, .video-external, .menu-sheet-heading h2
+) { color: var(--theme-accent); }
+
+[data-theme="dark"] :is(
+  .overview-copy p, .overview-steps span, .chapter-heading a, .site-brand,
+  .desktop-navigation a, .menu-sheet nav a, .editorial-detail
+) { color: var(--theme-body); }
+
+[data-theme="dark"] .site-header { background: #101b23f5; }
+[data-theme="dark"] .menu-dialog { background: var(--paper); color: var(--theme-ink); }
+[data-theme="dark"] .menu-dialog::backdrop { background: #000a; }
+[data-theme="dark"] .menu-sheet nav a:hover { background: var(--theme-highlight); }
+[data-theme="dark"] :is(.header-language, .menu-close, .menu-trigger) {
+  background: var(--theme-surface);
+  border-color: var(--exhibit-rule);
+  color: var(--theme-ink);
+}
+[data-theme="dark"] .menu-trigger { background: #28495e; }
+[data-theme="dark"] .site-brand img { filter: brightness(1.9); }
+
+[data-theme="dark"] .exhibition-plate { color: var(--theme-ink); }
+[data-theme="dark"] .plate-blue { --plate-paper: #192d40; --plate-ink: #9fceff; }
+[data-theme="dark"] .plate-sage { --plate-paper: #21352e; --plate-ink: #addeb5; }
+[data-theme="dark"] .plate-sand { --plate-paper: #352d26; --plate-ink: #f0c795; }
+[data-theme="dark"] .plate-violet { --plate-paper: #302b45; --plate-ink: #d2bbf5; }
+
+[data-theme="dark"] .optical-exhibition main .instrument-slider {
+  background: linear-gradient(#557083, #557083) center / 100% 4px no-repeat;
+}

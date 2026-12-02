@@ -1,0 +1,72 @@
+.playground-bench {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.playground-bench > * { min-inline-size: 0; }
+
+@media (min-width: 1024px) {
+  .playground-bench {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: "specimen composer" "specimen settings";
+    grid-template-rows: auto 1fr;
+    gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .playground-composer { grid-area: composer; }
+  .playground-specimen { grid-area: specimen; }
+  .playground-settings { grid-area: settings; }
+}
+
+@media (max-width: 639px) {
+  .arrival-copy h1 {
+    max-inline-size: none;
+    font-size: clamp(1.98rem, 8vw, 2.9rem);
+    text-wrap: pretty;
+  }
+  :lang(ar) .arrival-copy h1 {
+    max-inline-size: none;
+    font-size: clamp(2rem, 7.4vw, 2.75rem);
+  }
+  .arrival-layout { padding-block: 1.55rem 1.6rem; }
+  .arrival-copy a { min-block-size: 44px; white-space: normal; text-align: center; }
+  .arrival-specimen button { min-block-size: 44px; }
+  .arrival-specimen button:last-child { padding-inline: .3rem; }
+  .overview-copy p { font-size: .96rem; }
+  .chapter-heading nav { gap: .4rem .85rem; }
+  .chapter-heading a { min-block-size: 40px; }
+  .payload-bits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .playground-composer input,
+  #temporal-msg-input { font-size: 1rem; }
+  .exhibit-chapter pre,
+  .playground-settings pre {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  .optical-exhibition main :where(button, summary) { min-block-size: 44px; }
+  .optical-exhibition main :where(button) { touch-action: manipulation; }
+  .optical-exhibition main .instrument-slider {
+    height: 36px;
+    margin-block: 0;
+    background: linear-gradient(#1d385733, #1d385733) center / 100% 4px no-repeat;
+  }
+  .optical-exhibition main .instrument-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  .optical-exhibition main .instrument-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 620px) {
+  .arrival-spread { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem; }
+  .arrival-specimen { inline-size: min(100%, max(225px, 63svh)); }
+  .arrival-layout { padding-block: 1.2rem; }
+  .arrival-copy h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+}

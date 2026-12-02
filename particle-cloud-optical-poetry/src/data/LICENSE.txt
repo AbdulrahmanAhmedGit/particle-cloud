@@ -1,0 +1,130 @@
+Particle Cloud Source-Available Software License
+Version 1.0
+
+Copyright (c) 2026 Abdulrahman Al-Adgham
+All rights reserved except as expressly granted.
+
+1. Scope and effect
+
+This License applies to the original software released with this License for
+Particle Cloud, including its source and object code, and only to portions the
+identified copyright holder is entitled to license (the "Software"). It also
+applies to copies, modifications and derivative works to the extent they
+contain or are derived from protected portions of the Software. "Licensor"
+means the copyright holder identified above, acting directly or through an
+authorized representative. Third-party materials retain their own terms.
+This License does not grant rights in the research paper, research data,
+or example media as separate works.
+
+Receiving or viewing source code does not by itself grant unrestricted
+rights. If you exercise rights granted by this License, you agree to comply
+with its conditions. Use under a separate written license is governed by
+that license for the rights it expressly grants.
+
+2. Personal License — free
+
+The Licensor grants an individual a royalty-free, nonexclusive,
+nontransferable, nonsublicensable license to download, install, run, make
+copies needed for the permitted use, and privately modify the Software
+solely for that individual's own personal, non-commercial purposes.
+Private modifications may be run for those same purposes. No prior
+permission is required for this limited grant. It excludes institutional
+or organizational use, formal educational use, Commercial Use, providing
+a hosted service to third parties, and AI Use. Independent personal
+learning qualifies when it otherwise meets these conditions.
+
+3. Uses that require prior written authorization
+
+(a) Educational Use means use in or for formal instruction, coursework,
+classrooms, institutional research, or other educational programs.
+Educational Use requires explicit prior written permission from the
+Licensor. Permission may be free or on separately agreed terms.
+
+(b) Non-Profit Use means use by or on behalf of a non-profit organization,
+charity, or similar entity in its activities. It requires explicit prior
+written permission. Non-profit status does not confer permission.
+
+(c) Commercial Use requires a separate paid commercial license and prior
+written authorization from the Licensor. It includes use by or for any
+individual, startup, company, organization, or enterprise for internal
+business operations, commercial integrations, monetized applications,
+paid services, SaaS, commercially operated hosted services, or other
+direct or indirect commercial exploitation of the Software or derivative
+works. Free access for end users does not remove the requirement when the
+operation has a commercial purpose.
+
+(d) The SaaS License is a paid commercial licensing category for offering
+the Software, its functionality, or a derivative work to third parties
+as a hosted service or SaaS, including a free tier. Such hosting requires
+a separate paid license and prior written authorization.
+
+(e) AI Use requires explicit prior written authorization. AI Use includes
+AI and machine learning training, model fine-tuning, testing or evaluation
+using the Software, dataset creation using the Software or its source,
+AI-powered integrations involving the Software, automated AI processing
+of its source, supplying its source as input or context to an AI system,
+and AI-assisted generation of derivative software using its source.
+Commercial AI Use requires both explicit AI authorization and a separate
+paid commercial license.
+
+If several categories apply, all applicable authorizations and licenses
+are required. One written agreement may expressly cover multiple uses.
+
+4. Distribution and notices
+
+Except as expressly authorized in writing or preserved by Section 5, you
+may not redistribute, sell, resell, sublicense, or publicly distribute the
+Software or copies or modified versions of it, in source or binary form.
+You may not commercially exploit any version of the Software or a
+derivative work without the written authorization and paid license in
+Section 3. On all copies and modifications you are permitted to make or
+distribute, retain applicable copyright, attribution and license notices,
+including this License and applicable third-party notices. Private
+modification does not convey ownership of the original Software.
+
+5. Preserved rights
+
+Nothing in this License limits mandatory legal rights, applicable
+copyright exceptions, or rights granted under GitHub's Terms of Service,
+including applicable platform permissions to view and fork through the
+Service and grants to GitHub and its affiliates. This License does not
+itself grant rights beyond those stated here. Third-party components are
+governed by their own licenses, and this License does not restrict rights
+they grant independently. Grants validly made under an earlier license
+or separate agreement continue according to their own terms.
+
+6. Ownership and reservation
+
+The Licensor retains its rights in the original Software. All rights not
+expressly granted are reserved. No trademark rights or express patent
+license are granted. This License does not transfer ownership of your
+independently owned contributions.
+
+7. Termination
+
+To the extent permitted by applicable law, rights under this License
+terminate automatically if you violate its terms. Upon termination, stop
+exercising the rights granted here and delete or return copies and
+modifications in your control, except as required by law or independently
+authorized. The Licensor may reinstate rights in writing. Sections 5
+through 9 survive termination to the extent applicable. Termination
+does not affect rights held independently or the rights of other parties
+under separate grants.
+
+8. Disclaimer and limitation of liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+"AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+EXPRESS, IMPLIED, OR STATUTORY, INCLUDING MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT
+PERMITTED BY APPLICABLE LAW, THE LICENSOR AND CONTRIBUTORS ARE NOT LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY
+OR PUNITIVE DAMAGES OR FOR LOSS OF DATA, PROFITS, OR BUSINESS ARISING OUT
+OF OR RELATED TO THE SOFTWARE OR THIS LICENSE, UNDER ANY THEORY OF
+LIABILITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. NOTHING
+HERE EXCLUDES LIABILITY OR RIGHTS THAT CANNOT LAWFULLY BE EXCLUDED.
+
+9. Severability
+
+If a provision is held unenforceable, it is ineffective only to the
+extent required, and the remaining provisions continue to apply.

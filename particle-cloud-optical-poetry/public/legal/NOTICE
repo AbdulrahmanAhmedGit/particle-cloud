@@ -1,0 +1,35 @@
+Particle Cloud — copyright and third-party notices
+
+Original software
+-----------------
+Copyright (c) 2026 Abdulrahman Al-Adgham.
+The Particle Cloud Source-Available Software License v1.0 appears in LICENSE.
+It applies only to code the identified licensor is entitled to license.
+The research paper, research data and example media are outside this software
+license as separate works.
+
+Bundled third-party code
+------------------------
+gifenc 1.0.3
+Copyright (c) 2017 Matt DesLauriers
+MIT License
+Source: https://github.com/mattdesl/gifenc
+Files: python/particle_cloud/assets/gifenc-1.0.3.mjs
+Full terms: python/particle_cloud/assets/gifenc.LICENSE.txt
+
+Python package metadata lists the custom license and MIT because the archives
+contain original Particle Cloud software and separately licensed gifenc. The
+MIT terms govern gifenc. Keep its complete notice with any permitted copy of
+the bundled code.
+
+External tooling and dependencies
+---------------------------------
+Playwright for Python is a separately installed runtime dependency under
+Apache-2.0. Its browser downloads and native dependencies may contain
+components under additional licenses. Particle Cloud distributions do not
+bundle the Playwright or Chromium runtime.
+https://github.com/microsoft/playwright-python/blob/main/LICENSE
+
+The verification script uses Pillow as a separate test dependency. Setuptools
+is a separate build dependency. For redistribution of an environment, browser,
+or executable bundle, review the exact shipped packages and their notices.

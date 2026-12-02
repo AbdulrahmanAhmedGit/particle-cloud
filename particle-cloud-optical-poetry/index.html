@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preload" as="image" href="%BASE_URL%graphics/pigment-flow.webp" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%particle-mark.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particle Cloud — Optical Poetry | Interactive Scientific Exhibition</title>
+    <meta
+      name="description"
+      content="Explore Particle Cloud: an interactive bilingual scientific exhibition and optical encoder-decoder laboratory embedding verified data inside animated particle clouds."
+    />
+    <meta property="og:title" content="Particle Cloud — Optical Poetry" />
+    <meta
+      property="og:description"
+      content="Information has a shape. And sometimes, it moves. Explore the optical particle-cloud codec, interactive channel experiments, and research evidence."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Particle Cloud" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Particle Cloud — Optical Poetry" />
+    <meta
+      name="twitter:description"
+      content="Explore Particle Cloud: an interactive bilingual scientific exhibition and optical codec laboratory."
+    />
+    <script>
+      (() => {
+        const html = document.documentElement;
+        let theme;
+        try { theme = localStorage.getItem('particle-cloud-theme'); } catch {}
+        html.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <style>
+      html[data-theme="dark"] { background: #101b23; color-scheme: dark; }
+      html[data-theme="dark"] #exhibition-loader { background: #15252f; color: #e5eef2; }
+      html[data-theme="dark"] #exhibition-loader a { color: #9bd3ff; }
+      #exhibition-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: #edf3f5;
+        color: #173448;
+        font: 500 1rem/1.5 system-ui, sans-serif;
+        text-align: center;
+      }
+      html[data-exhibition-loading] { overflow: hidden; }
+      #exhibition-loader > div { padding: 1.5rem; }
+      #exhibition-loader img {
+        display: block;
+        margin: 0 auto .6rem;
+        animation: exhibit-pulse 1.4s ease-in-out infinite alternate;
+      }
+      #exhibition-loader p { margin: 0; }
+      #exhibition-loader a { color: #134f80; text-underline-offset: .2em; }
+      #exhibition-loader .load-failure,
+      #exhibition-loader [lang="ar"] { display: none; }
+      html[lang="ar"] #exhibition-loader [lang="en"] { display: none; }
+      html[lang="ar"] #exhibition-loader [lang="ar"] { display: inline; }
+      #exhibition-loader[data-failed] .load-progress { display: none; }
+      #exhibition-loader[data-failed] .load-failure { display: block; }
+      #exhibition-loader[data-failed] img { animation: none; }
+      @keyframes exhibit-pulse {
+        from { opacity: .55; transform: scale(.92); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #exhibition-loader img { animation: none; }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Particle Cloud — Optical Poetry",
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "All",
+        "inLanguage": ["en", "ar"],
+        "description": "Interactive scientific exhibition and optical particle-cloud encoder/decoder laboratory."
+      }
+    </script>
+  </head>
+  <body>
+    <div id="exhibition-loader">
+      <div>
+        <img src="%BASE_URL%particle-mark.svg" width="54" height="54" alt="" />
+        <div role="status" aria-live="polite">
+          <p class="load-progress">
+            <span lang="en">Preparing Particle Cloud…</span>
+            <span lang="ar">جارٍ تجهيز سحابة الجسيمات…</span>
+          </p>
+          <p class="load-failure">
+            <span lang="en">Particle Cloud could not load.</span>
+            <span lang="ar">تعذّر تحميل سحابة الجسيمات.</span>
+          </p>
+        </div>
+        <p class="load-failure">
+          <a id="exhibition-retry" href="">
+            <span lang="en">Reload page</span>
+            <span lang="ar">أعد تحميل الصفحة</span>
+          </a>
+        </p>
+      </div>
+    </div>
+    <div id="root" inert></div>
+    <noscript>
+      <style>#exhibition-loader { display: none; }</style>
+      <p lang="en">Particle Cloud needs JavaScript to display the exhibition.</p>
+      <p lang="ar" dir="rtl">يتطلّب عرض سحابة الجسيمات تفعيل JavaScript.</p>
+    </noscript>
+    <script>
+      (() => {
+        const html = document.documentElement;
+        const explicit = new URLSearchParams(location.search).get('lang');
+        const arabicRoute = /\/ar(\/|$)/.test(location.pathname);
+        let saved;
+        try { saved = localStorage.getItem('particle-cloud-locale'); } catch {}
+        const arabic = arabicRoute || (explicit === 'ar' || (explicit !== 'en' && saved === 'ar'));
+        html.lang = arabic ? 'ar' : 'en';
+        html.dir = arabic ? 'rtl' : 'ltr';
+        html.setAttribute('data-exhibition-loading', '');
+        const retry = document.getElementById('exhibition-retry');
+        retry.href = location.href;
+        retry.addEventListener('click', (event) => {
+          event.preventDefault();
+          location.reload();
+        });
+        setTimeout(() => {
+          const loader = document.getElementById('exhibition-loader');
+          if (loader && !loader.hasAttribute('data-mounted')) loader.setAttribute('data-failed', '');
+        }, 10000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* Explicit self-hosted Alan Sans Arabic family mapped directly to Samar Zureik's Arabic glyph weights */
+@font-face {
+  font-family: "Alan Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url("@fontsource/alan-sans/files/alan-sans-arabic-300-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Alan Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/alan-sans/files/alan-sans-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Alan Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("@fontsource/alan-sans/files/alan-sans-arabic-500-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Alan Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("@fontsource/alan-sans/files/alan-sans-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Alan Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("@fontsource/alan-sans/files/alan-sans-arabic-700-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@layer base {
+  :root {
+    --paper: #F8F8F4;
+    --pure-white: #FFFFFF;
+    --ink: #171717;
+    --pigment: #1980DA;
+    --pigment-deep: #1362A8;
+    --graphite: #5B5B56;
+    --graphite-subtle: #A3A39E;
+    --hairline: rgba(23, 23, 23, 0.08);
+    --hairline-strong: rgba(23, 23, 23, 0.14);
+    --surface-shadow: 0 12px 34px -14px rgba(23, 23, 23, 0.06), 0 2px 10px -2px rgba(23, 23, 23, 0.03);
+
+    --font-display-en: "Fraunces", Georgia, serif;
+    --font-body-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-display-ar: "Alan Sans Arabic", "Alan Sans", system-ui, -apple-system, sans-serif;
+    --font-body-ar: "Alan Sans Arabic", "Alan Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-body-en);
+    line-height: 1.66;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-body-ar);
+    line-height: 1.8;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 3.5rem;
+  }
+
+  ::selection {
+    background-color: rgba(25, 128, 218, 0.16);
+    color: var(--ink);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display-en);
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-display-ar);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+.soft-surface {
+  box-shadow: var(--surface-shadow);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial clip-path reveal animation — preserves Arabic glyph shaping */
+@keyframes editorialMaskReveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.2;
+    transform: translateY(10px);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-reveal {
+  animation: editorialMaskReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-reveal {
+    animation: none;
+  }
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--pigment);
+  outline-offset: 2px;
+}
+
+/* Custom soft range input matching smooth gallery instrument aesthetic */
+input[type="range"].instrument-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(23, 23, 23, 0.13);
+  cursor: pointer;
+}
+
+input[type="range"].instrument-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--pigment);
+  border: 2.5px solid var(--pure-white);
+  box-shadow: 0 2px 6px rgba(25, 128, 218, 0.35), 0 0 0 1px rgba(25, 128, 218, 0.4);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+input[type="range"].instrument-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+input[type="range"].instrument-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--pigment);
+  border: 2.5px solid var(--pure-white);
+  box-shadow: 0 2px 6px rgba(25, 128, 218, 0.35), 0 0 0 1px rgba(25, 128, 218, 0.4);
+}
+
+/* Smooth circular pigment color swatches */
+input[type="color"].swatch-circle {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+input[type="color"].swatch-circle::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border-radius: 9999px;
+}
+
+input[type="color"].swatch-circle::-webkit-color-swatch {
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  border-radius: 9999px;
+}
+
+input[type="color"].swatch-circle::-moz-color-swatch {
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  border-radius: 9999px;
+}
+
+
+.editorial-detail {
+  border-block-start: 1px solid var(--hairline);
+  color: #4a4a46;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.editorial-detail > summary {
+  cursor: pointer;
+  padding-block: .65rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.editorial-detail > summary::marker {
+  color: #1362a8;
+}
+
+.editorial-detail > :not(summary) + :not(summary) {
+  margin-block-start: .6rem;
+}
